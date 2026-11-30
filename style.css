@@ -1,0 +1,287 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+
+/**
+Genreal
+*/
+h1{
+    font-size: 2rem;
+}
+
+h2{
+    font-size: 1.4rem;
+    padding-bottom: 1rem;
+}
+
+h3{
+    font-size: 1.2rem;
+}
+
+p{
+    font-size: 0.7rem;
+}
+
+.avatar{
+    width: 3rem;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.avatar-large{
+    width: 5rem;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+body{
+    height: 100vh;
+    width: 100vw;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,3fr);
+    grid-template-rows: minmax(0,1fr) minmax(0,5fr);
+    grid-template-areas: 
+        "sider header"
+        "sider main";
+}
+
+aside{
+    grid-area: sider;
+    background: #1992d4;
+    padding: 1.25rem;
+    display: grid;
+    grid-template-rows: 1fr 4fr 4fr;
+    grid-template-areas: 
+        "first"
+        "second"
+        "third";
+}
+
+
+.nav-item{
+    text-decoration: none;
+    color: #fff;
+    padding-bottom: 1.2rem;
+    font-size:1.4rem;
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    align-items: center;
+}
+
+.nav-item .material-symbols-outlined{
+    justify-self: center;
+    font-size: 2rem;
+}
+
+#first{
+    grid-area: first;
+    width: 100%;
+    height: 100%;
+}
+
+#first a{
+    font-size: 2rem;
+    font-weight: bolder;
+}
+
+#first .material-symbols-outlined{
+    font-size: 3.5rem
+}
+
+header{
+    grid-area: header;
+    padding-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 4px 8px gray;
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas: 
+        "searchbar setting"
+        "user functions";
+}
+
+.searchbar{
+    padding-right: 1rem;
+    grid-area: searchbar;
+    display: flex;
+    gap: 1rem;
+    padding-left: 2rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.searchbar .material-symbols-outlined{
+    font-size: 2rem;
+}
+
+.searchbar input{
+    height: 50%;
+    width: 80%;
+    border-radius: 99999px;
+}
+
+.setting{
+    padding-right: 2rem;
+    justify-self: end;
+    grid-area: setting;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.setting .material-symbols-outlined{
+    align-self: right;
+    font-size: 1.5rem;
+}
+
+.setting h2{
+    align-self: flex-end;
+}
+
+.user{
+    grid-area: user;
+    display: flex;
+    align-items: center;
+    gap:2rem;
+    padding-left: 2rem;
+    padding-bottom: 1rem;
+}
+
+.functions{
+    grid-area: functions;
+    display: flex;
+    align-items: center;
+}
+
+.function{
+    flex: 1;
+    height: 40%;
+    border-radius: 999px;
+    background-color:#1992d4;
+    margin: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+}
+
+main{
+    grid-area: main;
+    padding-left: 1rem;
+    display: grid;
+    grid-template-columns: minmax(0,2fr) minmax(0,1fr);
+    grid-template-rows: repeat(2,minmax(0,1fr));
+    grid-template-areas: 
+        "project annoucements"
+        "project trending";
+}
+
+.card{
+    border-radius: 5%;
+    box-shadow: 0 6px 12px grey;
+    display: flex;
+    flex-direction: column;
+}
+
+.project{
+    grid-area: project;
+    width: 100%;
+    padding-bottom: 4rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.project .cards_grid{
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding-right: 2rem;
+    grid-template-rows: repeat(3,1fr);
+    gap: 2rem;
+}
+
+.project .card{
+    padding: 1rem;
+    border-left: 10px solid orange ;
+}
+
+
+.project .card > * {
+    flex: 1;
+}
+
+.project .card .title{
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.project .card .content{
+    font-size: 0.8rem;
+}
+
+.project .card .interaction{
+    justify-self: flex-end;
+    align-self: flex-end;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap:0.6rem;
+}
+
+.announcements{
+    grid-area: annoucements;
+    display: flex;
+    flex-direction: column;
+    padding-right:  1rem;
+    padding-bottom: 1rem;
+}
+
+.announcements .card{
+    flex: 1;
+    display: grid;
+    grid-template-rows: repeat(3,1fr);
+}
+
+.announcements .card article{
+    margin: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.announcements .card article + article{
+    border-top: 1px solid gray;
+}
+
+.trending{
+    grid-area: trending;
+    display: flex;
+    flex-direction: column;
+    padding-right:  1rem;
+    padding-bottom: 4rem;
+}
+
+.trending .card{
+    flex:1;
+    display: grid;
+    grid-template-rows: repeat(3,1fr);
+}
+
+.trending .card .info{
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding-left: 1rem ;
+    padding-bottom: 1rem;
+}
